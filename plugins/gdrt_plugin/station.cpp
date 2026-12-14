@@ -75,11 +75,6 @@ void Station::parse(const string &msg) {
 
 	Core::Time tm = Core::Time(yr, mo, dt, hh, mm) + Core::TimeSpan(ss);
 
-	if ( !tm.valid() ) {
-		SEISCOMP_ERROR("Invalid time: %d%d%d%d%d%lf", yr, mo, dt, hh, mm, ss);
-		return;
-	}
-
 	_lbs.put(tm, s);
 	_lbo.put(tm, o);
 	_lbp.put(tm, p);
